@@ -1,0 +1,195 @@
+public static void main(String[] args) throws InterruptedException{
+		Scanner scanner = new Scanner(System.in);
+		scanner.useLocale(Locale.US);
+		int opcao = 0, produto = 0, pesagem = 0;
+		double mortadela = 10.49, farinha = 13.99, doritos = 14.99, sardinha = 7.19, pate = 2.49;
+		double bananaKg = 7.19, macaKg = 14.99, laranjaKg = 9.95, kiwiKg = 34.90, maracujaKg = 17.50, pesagemAtual = 0;
+		double valorTotal = 0;
+		boolean desconto1 = false;
+		boolean desconto2 = false;
+		String cupom = null;
+		int escolha = 0, pagamento = 0, senhaCartao = 0;
+		int descontoAtual = 100;
+		
+		while (opcao <= 3) {
+		
+		System.out.println("Bem-vindo ao supermercado do Thiago!");
+		System.out.println("Por favor, escolha uma das opcoes abaixo: ");
+		System.out.println("1. Adicionar produto ao carrinho");
+		System.out.println("2. Adicionar um cupom de desconto");
+		System.out.println("3. Realizar pesagem de um produto");
+		System.out.println("4. Finalizar compra");
+		System.out.println("5. Cancelar compra e sair");
+		
+		opcao = scanner.nextInt();
+		
+		switch (opcao) {
+			case 1:
+				System.out.println("Lista de produtos: ");
+				System.out.println("1. Mortadela 1kg - R$10.49");
+				System.out.println("2. Farinha de trigo 5kg - R$13.99");
+				System.out.println("3. Doritos 300g - R$14.99");
+				System.out.println("4. Sardinha enlatada - R$7.19");
+				System.out.println("5. Pate de frango - R$2.49");
+				produto = scanner.nextInt();
+				
+				switch (produto) {
+					case 1:
+						System.out.println("Produto adicionado com sucesso!");
+						valorTotal = valorTotal + mortadela;
+						break;
+					case 2:
+						System.out.println("Produto adicionado com sucesso!");
+						valorTotal = valorTotal + farinha;
+						break;
+					case 3:
+						System.out.println("Produto adicionado com sucesso!");
+						valorTotal = valorTotal + doritos;
+						break;
+					case 4:
+						System.out.println("Produto adicionado com sucesso!");
+						valorTotal = valorTotal + sardinha;
+						break;
+					case 5:
+						System.out.println("Produto adicionado com sucesso!");
+						valorTotal = valorTotal + pate;
+						break;
+					default: 
+						System.out.println("Produto inválido!");
+						break;
+				}
+					break;
+				
+			case 2:
+				while (escolha == 0 || escolha == 1) {
+	
+				System.out.println("Insira o cupom de desconto: ");
+				cupom = scanner.next().toUpperCase();
+				 if (cupom.equals("DESCONTODODEKO")) {
+			            desconto1 = true;
+			            System.out.println("Cupom de 10% adicionado com sucesso!");
+			        } else if (cupom.equals("MERCADODONEGAO")) {
+			            desconto2 = true;
+			            System.out.println("Cupom de 40% adicionado com sucesso!");
+			        } else {
+			            System.out.println("Cupom inválido! Tente novamente.");
+			        }
+
+			        System.out.println("Gostaria de adicionar outro cupom?");
+			        System.out.println("1. Sim");
+			        System.out.println("2. Não");
+			        escolha = scanner.nextInt();
+			    }
+			    System.out.println("Retornando à página inicial...");
+			    break;
+			
+			case 3:
+				System.out.println("Escolha um alimento para realizar a pesagem: ");
+				System.out.println("1. Banana Kg - R$7.19");
+				System.out.println("2. Maca Kg - R$14.99");
+				System.out.println("3. Laranja Kg - R$9.95");
+				System.out.println("4. Kiwi Kg - R$34.90");
+				System.out.println("5. Maracuja Kg - R$17.50");
+				System.out.println("6. Cancelar");
+				pesagem = scanner.nextInt();
+				
+				switch (pesagem) {
+					case 1:
+						System.out.println("Insira a quantidade em kg (gramas = 0.250): ");
+						pesagemAtual = scanner.nextDouble();
+						pesagemAtual = (pesagemAtual * bananaKg);
+						valorTotal += pesagemAtual;
+						System.out.println("Produto adicionado com sucesso!");
+						break;
+					case 2:
+						System.out.println("Insira a quantidade em kg (gramas = 0.250): ");
+						pesagemAtual = scanner.nextDouble();
+						pesagemAtual = (pesagemAtual * macaKg);
+						valorTotal += pesagemAtual;
+						System.out.println("Produto adicionado com sucesso!");
+						break;
+					case 3:
+						System.out.println("Insira a quantidade em kg (gramas = 0.250): ");
+						pesagemAtual = scanner.nextDouble();
+						pesagemAtual = (pesagemAtual * laranjaKg);
+						valorTotal += pesagemAtual;
+						System.out.println("Produto adicionado com sucesso!");
+						break;
+					case 4:
+						System.out.println("Insira a quantidade em kg (gramas = 0.250): ");
+						pesagemAtual = scanner.nextDouble();
+						pesagemAtual = (pesagemAtual * kiwiKg);
+						valorTotal += pesagemAtual;
+						System.out.println("Produto adicionado com sucesso!");
+						break;
+					case 5:
+						System.out.println("Insira a quantidade em kg (gramas = 0.250): ");
+						pesagemAtual = scanner.nextDouble();
+						pesagemAtual = (pesagemAtual * maracujaKg);
+						valorTotal += pesagemAtual;
+						System.out.println("Produto adicionado com sucesso!");
+						break;
+					case 6:
+						System.out.println("Voltando ao inicio...");
+						Thread.sleep(1000);
+						break;
+				}
+				break;
+				
+			case 4:
+				if (desconto1 == true) {
+					descontoAtual -= 10;
+					System.out.println("Cupom de 10% adicionado.");
+				}
+				
+				if (desconto2 == true) {
+					descontoAtual -= 40;
+					System.out.println("Cupom de 40% adicionado.");
+				}
+				
+				valorTotal = valorTotal * (descontoAtual / 100.0);
+				
+				System.out.printf("Total da compra: R$%.2f%n", valorTotal);
+				System.out.println("Selecione a forma de pagamento: ");
+                System.out.println("1. Cartão de débito");
+                System.out.println("2. Dinheiro físico");
+                System.out.println("3. Pix");
+                System.out.println("4. Cancelar compra");
+                pagamento = scanner.nextInt();
+                
+                switch (pagamento) {
+                    case 1:
+                        System.out.println("Cartão inserido. Aguarde...");
+                        Thread.sleep(3000);
+                        System.out.println("Digite a senha: ");
+                        senhaCartao = scanner.nextInt();
+                        if (senhaCartao == 696969) {
+                            System.out.println("Processando...");
+                            Thread.sleep(2000);
+                            System.out.println("Compra concluida com êxito!");
+                            break;
+                        }
+                    case 2:
+                        System.out.println("Compra concluida com êxito!");
+                        break;
+                    case 3:
+                        System.out.println("Gerando QR code...");
+                        Thread.sleep(2000);
+                        System.out.println("|||||| ||||| ||| || ||||| ||||| ||||");
+                        System.out.println("|||||| ||||| ||| || ||||| ||||| ||||");
+                        Thread.sleep(5000);
+                        System.out.println("Processando pagamento...");
+                        Thread.sleep(2000);
+                        System.out.println("Compra concluida com êxito!");
+                        break;
+                    case 4:
+                        System.out.println("Compra cancelada.");
+                        break;
+                }
+                break;
+					case 5:
+						System.out.println("Compra cancelada.");
+                        break;
+			}
+		}
+	}
